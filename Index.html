@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExTract — Ex Inspection</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#19303d;background:#edf3f5}*{box-sizing:border-box}body{margin:0}header{background:#102f40;color:#fff;padding:20px 16px}header h1{margin:0;font-size:28px}header small{color:#c5dce5}main{max-width:820px;margin:auto;padding:14px}section{background:white;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px #1232}h2{margin:0 0 14px;font-size:20px}h3{font-size:16px}label{display:block;font-weight:650;margin:12px 0 6px}input:not([type=radio]):not([type=file]),select,textarea{width:100%;border:1px solid #b7c8d1;border-radius:8px;padding:12px;font:inherit}textarea{resize:vertical}button,.filebtn{display:inline-block;background:#08748a;color:white;border:0;border-radius:9px;padding:12px 14px;font:inherit;font-weight:650;cursor:pointer;text-align:center}button.secondary,.filebtn.secondary{background:#294a5e}button:disabled{opacity:.5}.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.method-grid label{margin:0;border:1px solid #b7c8d1;padding:10px;border-radius:8px}#signature{width:100%;height:150px;touch-action:none;border:2px solid #b7c8d1;border-radius:10px;background:#fff}.auto-na{color:#687e88;font-style:italic}.sign-image{width:250px;max-width:100%;height:auto;border-bottom:1px solid #aaa}.question[hidden]{display:none!important}.inspection-group{border:1px solid #cfdee5;border-radius:12px;margin:16px 0;overflow:hidden}.inspection-group>h3{background:#e8f2f5;margin:0;padding:13px 14px;color:#163b4e}.inspection-group .group-content{padding:0 14px}.inspection-group[hidden]{display:none!important}.report-group-title{margin:18px 0 6px;padding:9px 11px;background:#e8f2f5;border-radius:7px;break-after:avoid}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.actions .filebtn{margin:0}.filebtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.hint{color:#5d6f78;font-size:13px}.notice{padding:11px;border-radius:9px;background:#fff3d9;color:#604d19;font-size:14px}.status{white-space:pre-wrap;font-size:14px;margin:10px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}.preview{display:none;max-width:100%;max-height:320px;border-radius:8px;margin:8px 0;object-fit:contain}.question{border-top:1px solid #e0e8ec;padding:13px 0}.question p{font-weight:650;margin:0 0 9px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choices label{margin:0;display:flex;align-items:center;gap:5px;padding:9px 11px;border:1px solid #bacbd2;border-radius:8px;font-weight:500}.choices input{accent-color:#08748a}.choices label:has(input:checked){background:#e1f4f6;border-color:#08748a}.failbox{margin-top:10px;padding:12px;border-radius:9px;background:#fff1e9}.thumbs{display:flex;gap:9px;flex-wrap:wrap}.thumbs img{max-width:115px;max-height:115px;display:block}.thumbs button{font-size:12px;padding:5px;margin-top:4px}.report-row{padding:5px 0;border-bottom:1px solid #edf0f2;overflow-wrap:anywhere}.report-item{padding:8px 0;border-bottom:1px solid #e4eaed}.report-photo{max-width:230px;max-height:200px;margin:6px;display:inline-block}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#step4 h3{margin-bottom:8px}@media(max-width:520px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.actions{grid-template-columns:1fr 1fr}.filebtn{font-size:14px;padding:12px 6px}}@media print{header,.no-print,#step1,#step2,#step3{display:none!important}body{background:white}main{padding:0}section{box-shadow:none;border:0}#step4{display:block!important}.report-item{break-inside:avoid}}
+.zone-choices{display:flex;gap:10px;flex-wrap:wrap}.zone-option{display:flex;align-items:center;gap:9px;border:2px solid #b7c8d1;border-radius:10px;padding:12px 16px;margin:5px 0;cursor:pointer}.zone-option:has(input:checked){border-color:#08748a;background:#e2f5f7}.zone-option input{accent-color:#08748a;width:20px;height:20px}.description-suggestions{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-height:180px;overflow:auto;border:1px solid #b7c8d1;border-radius:8px;padding:5px;background:white}
+.description-suggestions[hidden]{display:none}
+.description-suggestion{background:#f0f5f7;color:#19303d;text-align:left;border:0;border-radius:6px;padding:10px;cursor:pointer}
+.description-suggestion:hover{background:#dcebf1}
+footer.app-footer{max-width:820px;margin:0 auto;padding:18px 14px 28px;text-align:center;color:#526977;font-size:12px} @media print{footer.app-footer{display:none!important}}#historyScreen[hidden]{display:none!important}#historyScreen{position:fixed;inset:0;background:#edf3f5;z-index:9999;overflow:auto;padding:18px 12px}.historyPanel{max-width:820px;margin:0 auto;background:#fff;padding:20px;border-radius:14px;min-height:80vh}.historyItem{border-bottom:1px solid #d8e2e7;padding:15px 0}.historyItem button{margin-top:8px}.historyItem strong{display:block}.historyItem small{color:#526977;display:block;margin-top:4px}body.historyOpen{overflow:hidden}
+</style></head><body><header><h1>ExTract</h1><small>Ex nameplate → inspector verification → Ex inspection report · v0.7 inspection prototype</small></header><main>
+<section id="step1"><h2>1. Installation & photographs</h2><label for="installation">Installation</label><input id="installation" value="ExTract Demo Rig 01"><label for="area">Area</label><select id="area"><option>Drill Floor</option><option>Shaker Room</option><option>Mud Pump Room</option><option>Engine Room</option><option>Moon Pool</option><option>Derrick</option><option>Other / pending approval</option></select>
+<h3>Nameplate photograph</h3><div class="actions"><label class="filebtn">📷 Take photo<input type="file" id="nameCamera" accept="image/*" capture="environment"></label><label class="filebtn secondary">🖼️ Choose existing photo<input type="file" id="nameGallery" accept="image/*"></label></div><div id="nameStatus" class="hint">No nameplate photo selected</div><img id="namePreview" class="preview" alt="Nameplate photograph">
+<h3>Equipment / asset tag photograph</h3><div class="actions"><label class="filebtn">📷 Take photo<input type="file" id="tagCamera" accept="image/*" capture="environment"></label><label class="filebtn secondary">🖼️ Choose existing photo<input type="file" id="tagGallery" accept="image/*"></label></div><div id="tagStatus" class="hint">No equipment/tag photo selected</div><img id="tagPreview" class="preview" alt="Equipment or tag photograph">
+<h3>Reference drawing photograph</h3><p class="hint">Photograph the drawing title block or drawing-number area. The inspector must confirm the number against the approved drawing and revision.</p><div class="actions"><label class="filebtn">📷 Take drawing photo<input type="file" id="drawingCamera" accept="image/*" capture="environment"></label><label class="filebtn secondary">🖼️ Choose drawing photo<input type="file" id="drawingGallery" accept="image/*"></label></div><div id="drawingStatus" class="hint">No drawing photograph selected</div><img id="drawingPreview" class="preview" alt="Reference drawing photograph">
+<div class="toolbar"><button id="scan">Scan nameplate with AI</button><button id="scanTag" class="secondary">Scan asset tag with AI</button><button id="scanDrawing" class="secondary">Scan drawing number with AI</button><button id="clearPhotos" class="secondary">Clear photos</button></div><div id="scanStatus" class="status" role="status"></div>
+<details class="no-print"><summary>AI scanner connection settings</summary><label for="endpoint">Cloudflare Worker URL</label><input id="endpoint" type="url" value="https://extract-ai-scanner.darrenalanwatson51089.workers.dev" spellcheck="false"><p class="hint">ExTract sends the nameplate image using POST /scan and the asset-tag image using POST /scan-tag, and the drawing image using POST /scan-drawing. The Worker must support this route, accept JSON {image, mimeType}, return extracted fields as JSON, and allow requests from your GitHub Pages domain. Never put your OpenAI API key in this HTML.</p></details>
+<p class="notice">AI recognition requires a working Cloudflare Worker /scan endpoint. If scanning fails, you can still enter equipment details manually and complete the inspection. AI must never decide Pass, Fail or N/A.</p></section>
+<section id="step2"><h2>2. Nameplate Data - Inspector Verification</h2><p class="hint">Review every AI-extracted value against the photograph. Unknown values remain blank. Area classifications must come from approved installation records, not the nameplate.</p><div class="grid" id="fields"></div></section>
+<section id="step3"><h2>3. Ex inspection checklist</h2><p class="notice"></p><label for="grade">Inspection grade</label><select id="grade"><option>Visual</option><option>Close</option><option selected>Detailed</option></select><label>Ex protection techniques (select all that apply)</label><div id="methods" class="method-grid"></div><p class="hint">Non-selected methods and questions outside the selected grade are automatically N/A. All questions remain visible in the exported report.</p><div class="hint" id="progress"></div><div id="checklist"></div><label for="notes">Inspection notes</label><textarea id="notes" rows="3"></textarea><h3>Inspector sign-off</h3><label for="inspectionDate">Inspection date</label><input type="date" id="inspectionDate"><label for="company">Inspector company</label><input id="company" placeholder="Company"><label for="overall">Overall result — inspector decision</label><select id="overall"><option value="">Not selected</option><option>Pass</option><option>Fail</option></select><label for="signName">Signing inspector (full name)</label><input id="signName" placeholder="Full name"><label class="verification-confirm"><input type="checkbox" id="confirmVerified"> I confirm I have checked the equipment details against the nameplate and relevant approved documentation.</label><p class="hint">Inspector verification is required before signing and locking the report.</p><label>Inspector signature (finger or stylus)</label><canvas id="signature" width="740" height="220" aria-label="Draw signature here"></canvas><div class="toolbar"><button type="button" class="secondary" id="clearSignature">Clear signature</button><button type="button" id="sign">Sign and lock inspection</button><button type="button" class="secondary" id="newInspection">New inspection</button></div><div id="signatureStatus" class="status">Unsigned</div></section>
+<section id="savedInspections" class="no-print"><h2>Signed Inspection History</h2><p class="hint">Keep previous signed inspections organised in one place.</p><button type="button" id="showHistory">📁 Open signed inspections (<span id="historyCount">0</span>)</button></section>
+<div id="historyScreen" class="no-print" hidden role="region" aria-label="Signed inspection history">
+  <div class="historyPanel">
+    <button type="button" id="closeHistory" class="secondary">← Back to inspection</button>
+    <h2>Signed Inspection History</h2>
+    <p class="hint">Search by asset tag, inspector, date or result. Records are saved on this device, not in a separate cloud file. Export important reports as PDF.</p>
+    <label for="historySearch">Find an inspection</label>
+    <input id="historySearch" type="search" placeholder="Search asset tag, inspector, date, Pass or Fail">
+    <div id="savedList"></div>
+  </div>
+</div><section id="step4"><h2>4. Inspection report</h2><div id="report"></div><div id="reportSignature"></div><h3>Inspection results</h3><div id="answers"></div><div class="toolbar no-print"><button id="update">Update report</button><button id="print">Print / Save PDF</button><button id="csv">Export CSV</button></div></section><p class="hint no-print">Prototype: grade mappings and additional Ex e/Ex n/Ex t questions are provisional and require technical approval. Photographs are not stored in the signed archive. Save a PDF before starting a new inspection; browser storage is not a secure or permanent record system. Text fields and inspection selections are saved in this browser for convenience, not encrypted. Avoid confidential client data until secure storage, access control, and approved forms are implemented. Do not use this prototype as a certified inspection system.</p></main><footer class="app-footer">© 2026 Darren Watson Limited. All rights reserved.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const defs=[['description','Equipment description'],['tag','Asset tag'],['drawingRef','Reference drawing'],['manufacturer','Manufacturer'],['model','Model / type'],['serial','Serial number'],['certificate','ATEX / IECEx certificate'],['exmark','Full Ex marking'],['protection','Ex protection technique'],['environment','Environment (Gas or Dust)'],['gasgroup','Equipment gas group'],['tempclass','Equipment temperature class'],['ip','IP rating'],['voltage','Voltage / rating'],['ambientTemp','Ambient temperature (°C)'],['zone','Hazardous area classification (approved source only)'],['areagroup','Area gas group (approved source only)'],['areatemp','Area temperature class (approved source only)'],['inspectionEnvironment','Inspection environment'],['accessMethod','Access method'],['equipmentHeight','Equipment height (metres)']];
+const questions=[{"number": 1, "method": "General", "text": "Confirm apparatus is appropriate for the area classification.", "minGrade": "Visual", "draft": false}, {"number": 2, "method": "General", "text": "Confirm temperature classification is correct for area.", "minGrade": "Visual", "draft": false}, {"number": 3, "method": "General", "text": "Confirm apparatus group or sub-group is correct.", "minGrade": "Visual", "draft": false}, {"number": 4, "method": "General", "text": "Confirm correct circuit identification.", "minGrade": "Visual", "draft": false}, {"number": 5, "method": "General", "text": "Confirm integrity of enclosure.", "minGrade": "Visual", "draft": false}, {"number": 6, "method": "General", "text": "Confirm cable entries and stoppers are complete and appropriate & tight.", "minGrade": "Close", "draft": false}, {"number": 7, "method": "General", "text": "Confirm electrical connections are tight.", "minGrade": "Detailed", "draft": false}, {"number": 8, "method": "General", "text": "Confirm that earthing and bonding is satisfactory.", "minGrade": "Detailed", "draft": false}, {"number": 9, "method": "General", "text": "Confirm for correct rating of apparatus and components.", "minGrade": "Visual", "draft": false}, {"number": 10, "method": "General", "text": "Confirm apparatus and wiring systems are not damaged.", "minGrade": "Visual", "draft": false}, {"number": 11, "method": "General", "text": "Confirm that environmental protection is adequate.", "minGrade": "Visual", "draft": false}, {"number": 12, "method": "General", "text": "Confirm there are no un-authorised modifications.", "minGrade": "Visual", "draft": false}, {"number": 13, "method": "General", "text": "Confirm all bolts / screws present and tight & correct type.", "minGrade": "Close", "draft": false}, {"number": 14, "method": "General", "text": "Confirm any special installation requirements as identified on certificate (suffix ‘x’) are complied with.", "minGrade": "Close", "draft": false}, {"number": 15, "method": "General", "text": "Confirm that stopper and cable boxes are correctly filled if applicable.", "minGrade": "Detailed", "draft": false}, {"number": 16, "method": "General", "text": "Confirm, if applicable, that conduit runs / fittings are tight and free from corrosion.", "minGrade": "Close", "draft": false}, {"number": 17, "method": "General", "text": "Confirm lamp rating correct.", "minGrade": "Visual", "draft": false}, {"number": 18, "method": "Ex n", "text": "Enclosed break and hermetically sealed devices are undamaged (Ex n only).", "minGrade": "Visual", "draft": false}, {"number": 19, "method": "Ex n", "text": "Restricted breathing enclosure is satisfactory (Ex n only).", "minGrade": "Close", "draft": false}, {"number": 20, "method": "Ex d", "text": "Confirm apparatus is clean and corrosion free.", "minGrade": "Visual", "draft": false}, {"number": 21, "method": "Ex d", "text": "Confirm flame path is free from dirt, paint and corrosion.", "minGrade": "Detailed", "draft": false}, {"number": 22, "method": "Ex d", "text": "Confirm flame path is not damaged.", "minGrade": "Detailed", "draft": false}, {"number": 23, "method": "Ex d", "text": "Clean all blind holes of dirt and grease prior to assembly.", "minGrade": "Detailed", "draft": false}, {"number": 24, "method": "Ex d", "text": "Confirm spigots are correctly fitted and not damaged.", "minGrade": "Detailed", "draft": false}, {"number": 25, "method": "Ex d", "text": "Where necessary ensure approved grease has been applied to flange faces, flame path, spigots and bolts, etc.", "minGrade": "Detailed", "draft": false}, {"number": 26, "method": "Ex d", "text": "Confirm flange joint weather proofing is correct.", "minGrade": "Close", "draft": false}, {"number": 27, "method": "Ex d", "text": "Confirm adjacent steelwork / equipment does not obstruct flame path (verify clearance against applicable standard and equipment documentation).", "minGrade": "Close", "draft": false}, {"number": 28, "method": "Ex d", "text": "If sight glasses / indicators are fitted check for damage.", "minGrade": "Visual", "draft": false}, {"number": 29, "method": "Ex i", "text": "Safety barrier units, relays and other energy limiting devices are of the approved type, installed in accordance with certification requirements and securely earthed where required.", "minGrade": "Detailed", "draft": false}, {"number": 30, "method": "Ex i", "text": "Printed circuit boards are clean and undamaged.", "minGrade": "Detailed", "draft": false}, {"number": 31, "method": "Ex i", "text": "Cable screens are earthed in accordance with the documentation.", "minGrade": "Detailed", "draft": false}, {"number": 32, "method": "Ex i", "text": "Intrinsically safe circuit earthing and insulation resistance is satisfactory.", "minGrade": "Detailed", "draft": false}, {"number": 33, "method": "Ex i", "text": "Separation is maintained between intrinsically safe circuits in common distribution boxes or relay cubicles.", "minGrade": "Detailed", "draft": false}, {"number": 34, "method": "Ex p", "text": "Enclosure glasses and glass to metal sealing gaskets and / or compounds are satisfactory.", "minGrade": "Close", "draft": false}, {"number": 35, "method": "Ex p", "text": "There are no visible unauthorised modifications.", "minGrade": "Visual", "draft": false}, {"number": 36, "method": "Ex p", "text": "Apparatus is adequately protected against corrosion, weather, vibration and any other adverse effect.", "minGrade": "Visual", "draft": false}, {"number": 37, "method": "Ex p", "text": "No undue accumulation of dust and dirt is present.", "minGrade": "Visual", "draft": false}, {"number": 38, "method": "Ex e", "text": "terminals, conductor preparation and creepage/clearance arrangements comply with certification and manufacturer instructions.", "minGrade": "Detailed", "draft": true}, {"number": 39, "method": "Ex e", "text": "enclosure seals, entries and IP protection remain suitable for increased-safety construction.", "minGrade": "Close", "draft": true}, {"number": 40, "method": "Ex t", "text": "dust-tight enclosure integrity, seals and cable entries are suitable for the certified dust protection method.", "minGrade": "Visual", "draft": true}, {"number": 41, "method": "Ex t", "text": "dust layer accumulation and surface temperature suitability are assessed against site requirements.", "minGrade": "Visual", "draft": true}, {"number": 42, "method": "Ex e", "text": "Confirm terminals and conductors are correctly sized, securely connected and installed in accordance with the equipment certification and manufacturer instructions.", "minGrade": "Detailed", "draft": true}, {"number": 43, "method": "Ex e", "text": "Confirm no loose strands, damaged insulation or evidence of overheating at terminals and connections.", "minGrade": "Detailed", "draft": true}, {"number": 44, "method": "Ex e", "text": "Confirm unused cable entries are fitted with suitably certified stopping plugs and that entry devices maintain the required enclosure protection.", "minGrade": "Close", "draft": true}, {"number": 45, "method": "Ex e", "text": "Confirm gaskets, seals and enclosure covers are in good condition and correctly seated to maintain the certified IP rating.", "minGrade": "Close", "draft": true}, {"number": 46, "method": "Ex n", "text": "Confirm equipment marking and any restrictions on opening, disconnection or maintenance in a hazardous area are observed.", "minGrade": "Visual", "draft": true}, {"number": 47, "method": "Ex n", "text": "Confirm cable glands, stopping plugs and enclosure seals are suitable for the specific Ex n protection concept and remain secure.", "minGrade": "Close", "draft": true}, {"number": 48, "method": "Ex n", "text": "For restricted-breathing equipment, confirm required seals and any specified breathing tests or maintenance checks are documented and satisfactory.", "minGrade": "Detailed", "draft": true}, {"number": 49, "method": "Ex n", "text": "Confirm any enclosed-break, non-sparking or sealed components have not been substituted or modified contrary to certification.", "minGrade": "Detailed", "draft": true}];
+// Display and export each protection method as one consecutive numbered block.
+const orderedMethods=['General','Ex d','Ex e','Ex i','Ex n','Ex p','Ex t'];
+questions.sort((a,b)=>orderedMethods.indexOf(a.method)-orderedMethods.indexOf(b.method)||a.number-b.number);
+questions.forEach((q,i)=>{q.number=i+1});
+const evidence=questions.map(()=>({description:"",photos:[]}));const photos={name:null,tag:null,drawing:null};const objectUrls=[];
+for(const [id,title] of defs){
+if(id==='inspectionEnvironment'||id==='accessMethod'){
+ const options=id==='inspectionEnvironment'?['Internal','External','Overside']:['Ground','Ladder','Scaffold','Rope Access','MEWP'];
+ const box=document.createElement('div');box.className='wide';
+ const label=document.createElement('label');label.textContent=title;box.append(label);
+ const hidden=document.createElement('input');hidden.type='hidden';hidden.id=id;box.append(hidden);
+ const choices=document.createElement('div');choices.className='zone-choices';
+ for(const value of options){
+  const item=document.createElement('label');item.className='zone-option';
+  const check=document.createElement('input');check.type='checkbox';check.dataset.multiField=id;check.value=value;
+  check.addEventListener('change',()=>{
+   hidden.value=Array.from(choices.querySelectorAll('input:checked')).map(x=>x.value).join(', ');
+   invalidate();
+  });
+  item.append(check,document.createTextNode(' '+value));choices.append(item);
+ }
+ box.append(choices);$('fields').append(box);continue;
+}
+if(id==='equipmentHeight'){
+ const box=document.createElement('div');box.className='wide';
+ const label=document.createElement('label');label.htmlFor='equipmentHeight';label.textContent='Equipment height (metres)';
+ const picker=document.createElement('select');picker.id='equipmentHeight';
+ picker.setAttribute('aria-label','Equipment height in metres');
+ const blank=document.createElement('option');blank.value='';blank.textContent='Tap to select height';picker.append(blank);
+ for(let metres=0;metres<=100;metres++){
+  const option=document.createElement('option');option.value=String(metres);
+  option.textContent=metres+' metres';picker.append(option);
+ }
+ picker.addEventListener('change',invalidate);
+ box.append(label,picker);
+ const hint=document.createElement('p');hint.className='hint';
+ hint.textContent='Tap to select the equipment height. On supported phones and tablets, swipe through the numbers to choose a height from 0 to 100 metres.';
+ box.append(hint);$('fields').append(box);continue;
+}
+if(id==='areagroup'||id==='areatemp'){
+ const box=document.createElement('div');
+ const label=document.createElement('label');label.htmlFor=id;label.textContent=title;
+ const picker=document.createElement('select');picker.id=id;
+ const blank=document.createElement('option');blank.value='';blank.textContent=id==='areagroup'?'Select area gas group':'Select area T class';picker.append(blank);
+ const values=id==='areagroup'?['IIA','IIB','IIC']:['T1','T2','T3','T4','T5','T6'];
+ for(const value of values){const option=document.createElement('option');option.value=value;option.textContent=value;picker.append(option)}
+ picker.addEventListener('change',()=>{invalidate();save();report()});
+ box.append(label,picker);
+ const hint=document.createElement('p');hint.className='hint';
+ hint.textContent='Select only from the approved area-classification documentation; do not copy from equipment nameplate or AI.';
+ box.append(hint);$('fields').append(box);continue;
+}
+if(id==='zone'){const box=document.createElement('div');box.className='wide';const label=document.createElement('label');label.textContent='Hazardous area — gas/vapour zone (approved source only)';box.append(label);const hidden=document.createElement('input');hidden.type='hidden';hidden.id='zone';box.append(hidden);const choices=document.createElement('div');choices.className='zone-choices';for(const z of ['0','1','2']){const item=document.createElement('label');item.className='zone-option';const radio=document.createElement('input');radio.type='radio';radio.name='hazardZone';radio.value=z;radio.onchange=()=>{hidden.value='Zone '+z;invalidate();save();report()};item.append(radio,document.createTextNode('Zone '+z));choices.append(item)}box.append(choices);const hint=document.createElement('p');hint.className='hint';hint.textContent='Select the gas/vapour hazardous area zone from the approved area-classification drawing. Not determined by AI. Dust Zones 20/21/22 are separate.';box.append(hint);$('fields').append(box);continue}const box=document.createElement('div');if(['certificate','exmark'].includes(id))box.className='wide';const label=document.createElement('label');label.htmlFor=id;label.textContent=title;const inp=document.createElement('input');inp.id=id;inp.placeholder='Not entered';box.append(label,inp);$('fields').append(box);
+if(id==='description'){
+ inp.placeholder='Type or select equipment description';
+ inp.autocomplete='off';
+ const suggestions=document.createElement('div');
+ suggestions.id='descriptionSuggestions';
+ suggestions.className='description-suggestions';
+ suggestions.hidden=true;
+ box.append(suggestions);
+ const historyKey='extract_equipment_descriptions_v1';
+ const getHistory=()=>{try{return JSON.parse(localStorage.getItem(historyKey)||'[]').filter(x=>typeof x==='string')}catch{return []}};
+ const renderSuggestions=()=>{
+  const query=inp.value.trim().toLowerCase();
+  const matches=getHistory().filter(x=>!query||x.toLowerCase().includes(query));
+  suggestions.replaceChildren();
+  for(const value of matches){
+   const option=document.createElement('button');
+   option.type='button';option.className='description-suggestion';option.textContent=value;
+   option.addEventListener('pointerdown',e=>e.preventDefault());
+   option.addEventListener('click',()=>{inp.value=value;suggestions.hidden=true;invalidate()});
+   suggestions.append(option);
+  }
+  suggestions.hidden=!matches.length;
+ };
+ const rememberDescription=()=>{
+  const value=inp.value.trim();
+  if(!value)return;
+  const history=getHistory();
+  if(!history.some(x=>x.toLowerCase()===value.toLowerCase())){
+   history.push(value);
+   try{localStorage.setItem(historyKey,JSON.stringify(history.slice(-100)))}catch{}
+  }
+ };
+ inp.addEventListener('focus',renderSuggestions);
+ inp.addEventListener('click',renderSuggestions);
+ inp.addEventListener('input',renderSuggestions);
+ inp.addEventListener('change',rememberDescription);
+ inp.addEventListener('blur',()=>{rememberDescription();setTimeout(()=>{suggestions.hidden=true},150)});
+}
+if(id==='environment'){inp.placeholder='AI reads Gas or Dust — or type manually';const hint=document.createElement('p');hint.className='hint';hint.textContent='Automatically detected when the Ex marking is clear. If damaged or unreadable, enter Gas or Dust from the equipment certificate or approved documentation.';box.append(hint)}if(id==='protection'){$('fields').insertAdjacentHTML('beforeend','<div class="epl-panel"><label for="equipmentEpl">Equipment Protection Level (EPL) — gas</label><input id="equipmentEpl" placeholder="AI reads Ga, Gb or Gc from the nameplate" maxlength="2" autocomplete="off"><p class="hint">Automatically extracted from the Ex marking when legible. Inspector must verify against the nameplate; correct the text if needed. No tick boxes.</p></div>')}}
+function setPhoto(kind,file){if(!file)return;if(!file.type.startsWith('image/')){alert('Please select an image file');return}photos[kind]=file;if(typeof invalidate==='function')invalidate();const url=URL.createObjectURL(file);objectUrls.push(url);const img=$(kind+'Preview');img.src=url;img.style.display='block';$(kind+'Status').textContent='Selected: '+file.name+' ('+Math.round(file.size/1024)+' KB)';$('scanStatus').textContent='';}
+for(const [id,kind] of [['nameCamera','name'],['nameGallery','name'],['tagCamera','tag'],['tagGallery','tag'],['drawingCamera','drawing'],['drawingGallery','drawing']])$(id).addEventListener('change',e=>setPhoto(kind,e.target.files?.[0]));
+$('clearPhotos').onclick=()=>{photos.name=photos.tag=photos.drawing=null;for(const kind of ['name','tag','drawing']){$(kind+'Preview').removeAttribute('src');$(kind+'Preview').style.display='none';$(kind+'Status').textContent='No '+(kind==='name'?'nameplate':kind==='tag'?'equipment/tag':'reference drawing')+' photo selected'}for(const id of ['nameCamera','nameGallery','tagCamera','tagGallery','drawingCamera','drawingGallery'])$(id).value='';$('scanStatus').textContent='Photos cleared.';invalidate()};
+function toDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read photo'));reader.readAsDataURL(file)})}
+function extractJson(raw){if(raw && typeof raw==='object'){if(raw.equipment&&typeof raw.equipment==='object')return raw.equipment;if(raw.fields&&typeof raw.fields==='object')return raw.fields;if(raw.data&&typeof raw.data==='object')return raw.data;return raw}return {}}
+$('scan').onclick=async()=>{if(!photos.name){$('scanStatus').textContent='Select or take a nameplate photograph first.';return}const endpoint=$('endpoint').value.trim().replace(/\/+$/,'');if(!/^https:\/\//i.test(endpoint)){$('scanStatus').textContent='Enter a valid HTTPS Worker URL.';return}const button=$('scan');button.disabled=true;$('scanStatus').textContent='Scanning photograph…';try{const dataUrl=await toDataURL(photos.name);const base64=dataUrl.split(',')[1];const response=await fetch(endpoint+'/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:base64,mimeType:photos.name.type||'image/jpeg'})});const raw=await response.text();let json;try{json=JSON.parse(raw)}catch{throw new Error('Worker returned non-JSON ('+response.status+'): '+raw.slice(0,140))}if(!response.ok)throw new Error(json.error?.message||json.error||'HTTP '+response.status);const data=extractJson(json);const aliases={ambientTemp:['ambient_temperature','ambientTemperature','ambient_temp','ta','Ta','ambient_temperature_range'],tag:['asset_tag','assetTag'],manufacturer:['make'],model:['model_type','type'],serial:['serial_number','serialNumber'],certificate:['certificate_number','atex_iecex_certificate'],exmark:['ex_marking','full_ex_marking'],protection:['protection_technique','protection_type'],gasgroup:['equipment_gas_group','gas_group'],tempclass:['temperature_class','equipment_temperature_class'],ip:['ip_rating'],voltage:['voltage_rating'],environment:['environment_type','equipment_environment','atmosphere_type','gas_or_dust']};let count=0;for(const [id] of defs){if(['zone','areagroup','areatemp','drawingRef'].includes(id))continue;let val=data[id];if(val==null)for(const key of aliases[id]||[])if(data[key]!=null){val=data[key];break}if(typeof val==='string'||typeof val==='number'){ $(id).value=String(val);count++}}// Environment: use an explicit AI result first, then an unambiguous Ex marking.
+const explicitEnvironment=String(data.environment??data.environment_type??data.equipment_environment??data.atmosphere_type??data.gas_or_dust??'').trim();
+const marking=String(data.exmark??data.ex_marking??data.full_ex_marking??$('exmark').value??'');
+const environmentEvidence=explicitEnvironment+' '+marking;
+const gasEvidence=/\b(?:Ga|Gb|Gc)\b|\b(?:Ex\s*(?:d|e|i|n|p)\w*)\b|\b[123]G\b/i.test(environmentEvidence);
+const dustEvidence=/\b(?:Da|Db|Dc)\b|\bEx\s*t[abc]?\b|\b[123]D\b/i.test(environmentEvidence);
+const explicitGas=/^gas$/i.test(explicitEnvironment);
+const explicitDust=/^dust$/i.test(explicitEnvironment);
+if(explicitGas||explicitDust){
+ $('environment').value=explicitGas?'Gas':'Dust';count++;
+}else if(gasEvidence!==dustEvidence){
+ $('environment').value=gasEvidence?'Gas':'Dust';count++;
+}else{
+ $('environment').value='';
+}
+const eplCandidates=[data.epl,data.equipment_protection_level,data.protection_level,data.equipmentEpl,data.exmark,data.ex_marking,data.full_ex_marking,$('exmark').value];
+const eplFound=new Set();
+for(const candidate of eplCandidates){
+ if(typeof candidate!=='string')continue;
+ for(const match of candidate.matchAll(/\b(Ga|Gb|Gc)\b/g))eplFound.add(match[1]);
+}
+$('equipmentEpl').value=eplFound.size===1?[...eplFound][0]:'';
+if(eplFound.size===1)count++;
+invalidate();$('scanStatus').textContent=count?'AI returned '+count+' fields. Check every field against the nameplate before signing.':'Scanner responded, but no recognised equipment fields were returned. Check the Worker response format.';save();report()}catch(err){$('scanStatus').textContent='Scan unsuccessful: '+err.message+'\nCheck that the Worker has a POST /scan route, CORS permits your site, and the OpenAI key is configured as a Worker secret.'}finally{button.disabled=false}};
+// Asset tag scanner is deliberately separate from the nameplate scan.
+// The Worker must implement POST /scan-tag and return {asset_tag:"..."}.
+$('scanTag').onclick=async()=>{
+ if(!photos.tag){$('scanStatus').textContent='Take or select an asset-tag photograph first.';return}
+ const endpoint=$('endpoint').value.trim().replace(/\/+$/,'');
+ if(!/^https:\/\//i.test(endpoint)){$('scanStatus').textContent='Enter a valid HTTPS Worker URL.';return}
+ const button=$('scanTag');button.disabled=true;$('scanStatus').textContent='Scanning asset tag…';
+ try{
+  const dataUrl=await toDataURL(photos.tag);
+  const response=await fetch(endpoint+'/scan-tag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:dataUrl.split(',')[1],mimeType:photos.tag.type||'image/jpeg'})});
+  const raw=await response.text();let json;
+  try{json=JSON.parse(raw)}catch{throw new Error('Asset-tag scanner route is not available or returned an invalid response (HTTP '+response.status+').')}
+  if(!response.ok)throw new Error(json.error?.message||json.error||'HTTP '+response.status);
+  const data=extractJson(json);
+  const tag=data.asset_tag??data.assetTag??data.tag??data.equipment_tag??data.equipmentTag;
+  if(typeof tag!=='string'||!tag.trim()){$('scanStatus').textContent='No readable asset tag detected. You can enter it manually in Section 2.';return}
+  const clean=tag.trim().replace(/[\r\n]+/g,' ');
+  $('tag').value=clean;invalidate();
+  $('scanStatus').textContent='Asset tag read: '+clean+'. Verify against the photograph; you can edit the Asset Tag field in Section 2.';
+ }catch(err){$('scanStatus').textContent='Asset tag scan unavailable: '+err.message+'\nThe Cloudflare Worker needs a /scan-tag route. Manual entry remains available.'}
+ finally{button.disabled=false}
+};
+// Drawing scanner uses a dedicated Worker route and updates only the drawing reference.
+$('scanDrawing').onclick=async()=>{
+ if(!photos.drawing){$('scanStatus').textContent='Take or select a drawing photograph first.';return}
+ const endpoint=$('endpoint').value.trim().replace(/\/+$/,'');
+ if(!/^https:\/\//i.test(endpoint)){$('scanStatus').textContent='Enter a valid HTTPS Worker URL.';return}
+ const button=$('scanDrawing');button.disabled=true;$('scanStatus').textContent='Scanning drawing number…';
+ try{
+  const dataUrl=await toDataURL(photos.drawing);
+  const response=await fetch(endpoint+'/scan-drawing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:dataUrl.split(',')[1],mimeType:photos.drawing.type||'image/jpeg'})});
+  const raw=await response.text();let json;
+  try{json=JSON.parse(raw)}catch{throw new Error('Drawing scanner route unavailable or invalid response (HTTP '+response.status+').')}
+  if(!response.ok)throw new Error(json.error?.message||json.error||'HTTP '+response.status);
+  const data=extractJson(json);
+  const drawingNumber=data.drawing_number??data.drawingNumber??data.drawing_ref??data.drawingRef??data.reference_drawing;
+  if(typeof drawingNumber!=='string'||!drawingNumber.trim()){$('scanStatus').textContent='No clear drawing number found. Enter it manually in Section 2.';return}
+  const clean=drawingNumber.trim().replace(/[\r\n]+/g,' ');
+  $('drawingRef').value=clean;invalidate();
+  $('scanStatus').textContent='Drawing number read: '+clean+'. Verify against the approved drawing title block; edit in Section 2 if necessary.';
+ }catch(err){$('scanStatus').textContent='Drawing scan unavailable: '+err.message+'\nThe Cloudflare Worker needs a /scan-drawing route. Manual entry remains available.'}
+ finally{button.disabled=false}
+};
+const techniques=['Ex d','Ex e','Ex i','Ex p','Ex n','Ex t'];
+const gradeRank={Visual:0,Close:1,Detailed:2};
+let signed=null,signatureData='',drawing=false,hasInk=false;
+const canvas=$('signature'),ctx=canvas.getContext('2d');ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#12384a';
+function invalidate(){if(signed){return}save();report()}
+function selectedMethods(){return techniques.filter(t=>document.querySelector('input[data-method="'+t+'"]')?.checked)}
+function applicable(q){return (q.method==='General'||selectedMethods().includes(q.method))&&gradeRank[$('grade').value]>=gradeRank[q.minGrade]}
+function answer(i){if(!applicable(questions[i]))return 'N/A (automatic)';return document.querySelector('input[name="q'+i+'"]:checked')?.value||'Not answered'}
+function thumbs(i,container){container.replaceChildren();evidence[i].photos.forEach((photo,j)=>{const wrap=document.createElement('div'),img=document.createElement('img'),remove=document.createElement('button');img.src=photo.url;img.alt=photo.name;remove.textContent='Remove';remove.type='button';remove.onclick=()=>{URL.revokeObjectURL(photo.url);evidence[i].photos.splice(j,1);thumbs(i,container);invalidate()};wrap.append(img,remove);container.append(wrap)})}
+const questionElements=[];
+const groupOrder=orderedMethods;
+const groupContainers={};
+for(const method of groupOrder){const wrapper=document.createElement('div');wrapper.className='inspection-group';const heading=document.createElement('h3');heading.textContent=method==='General'?'General inspection — all protection types':method+' inspection';const content=document.createElement('div');content.className='group-content';wrapper.append(heading,content);$('checklist').append(wrapper);groupContainers[method]={wrapper,content}}
+for(const t of techniques){const label=document.createElement('label'),inp=document.createElement('input');inp.type='checkbox';inp.dataset.method=t;inp.checked=t==='Ex d';inp.addEventListener('change',()=>{if(signed&&!confirm('Changing protection methods will invalidate the signature. Continue?')){inp.checked=!inp.checked;return}invalidate();renderChecklist()});label.append(inp,document.createTextNode(' '+t));$('methods').append(label)}
+questions.forEach((q,i)=>{const item=document.createElement('div');item.className='question';const p=document.createElement('p');p.textContent=q.number+'. ['+q.method+'] '+q.text;const choices=document.createElement('div');choices.className='choices';const fail=document.createElement('div');fail.className='failbox';fail.hidden=true;for(const value of ['Pass','Fail','N/A']){const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=value;input.onchange=()=>{fail.hidden=value!=='Fail';invalidate();progress()};label.append(input,document.createTextNode(value));choices.append(label)}const l=document.createElement('label');l.textContent='Defect description';const desc=document.createElement('textarea');desc.rows=2;desc.placeholder='Describe defect';desc.oninput=()=>{evidence[i].description=desc.value;invalidate()};const pl=document.createElement('label');pl.textContent='Defect photos (choose multiple)';const up=document.createElement('input');up.type='file';up.accept='image/*';up.multiple=true;const thumb=document.createElement('div');thumb.className='thumbs';up.onchange=()=>{for(const f of Array.from(up.files||[])){if(!f.type.startsWith('image/'))continue;const url=URL.createObjectURL(f);evidence[i].photos.push({name:f.name,url})}up.value='';thumbs(i,thumb);invalidate()};fail.append(l,desc,pl,up,thumb);item.append(p,choices,fail);groupContainers[q.method].content.append(item);evidence[i].textarea=desc;evidence[i].failbox=fail;questionElements.push(item)});
+function renderChecklist(){questions.forEach((q,i)=>{questionElements[i].hidden=!applicable(q)});for(const method of groupOrder){groupContainers[method].wrapper.hidden=!questions.some(q=>q.method===method&&applicable(q))}progress();report()}
+function progress(){const active=questions.filter(applicable);$('progress').textContent=active.filter(q=>answer(questions.indexOf(q))!=='Not answered').length+' / '+active.length+' applicable questions answered; '+(questions.length-active.length)+' automatic N/A.'}
+function addRow(root,label,value){const div=document.createElement('div');div.className='report-row';const b=document.createElement('strong');b.textContent=label+': ';div.append(b,document.createTextNode(value||'—'));root.append(div)}
+function report(){const root=$('report');root.replaceChildren();const rows=[['Installation',$('installation').value],['Area',$('area').value],...defs.flatMap(([id,label])=>id==='gasgroup'?[['Equipment Protection Level (EPL)',$('equipmentEpl').value],[label,$(id).value]]:[[label,$(id).value]]),['Inspection date',$('inspectionDate').value],['Inspection grade',$('grade').value],['Selected protection methods',selectedMethods().join(', ')||'None'],['Inspector',$('signName').value],['Company',$('company').value],['Equipment data verification', $('confirmVerified').checked?'Confirmed by signing inspector':'Not confirmed'],['Overall inspection result',$('overall').value],['Signature status',signed?'Signed '+signed.at:'Unsigned / invalidated']];for(const [label,value] of rows)addRow(root,label,value);for(const kind of ['name','tag','drawing']){if(photos[kind]){const img=document.createElement('img');img.className='report-photo';img.src=$(kind+'Preview').src;img.alt=kind==='name'?'Nameplate photo':kind==='tag'?'Asset tag photo':'Reference drawing photo';root.append(img)}}const signRoot=$('reportSignature');signRoot.replaceChildren();if(signed&&signatureData){const p=document.createElement('p');p.textContent='Inspector signature: '+signed.name+' — '+signed.at;const img=document.createElement('img');img.src=signatureData;img.className='sign-image';signRoot.append(p,img)}const target=$('answers');target.replaceChildren();const chosen=new Set(selectedMethods());const excluded=[];for(const method of groupOrder){if(method!=='General'&&!chosen.has(method)){excluded.push(method);continue;}const heading=document.createElement('h3');heading.className='report-group-title';heading.textContent=method==='General'?'General inspection':method+' inspection';target.append(heading);for(const [i,q] of questions.entries()){if(q.method!==method||!applicable(q))continue;const div=document.createElement('div');div.className='report-item';const b=document.createElement('strong');b.textContent=q.number+'. ['+q.method+'] '+q.text+' — '+answer(i);div.append(b);if(answer(i)==='Fail'){const d=document.createElement('p');d.textContent='Defect: '+(evidence[i].description||'No description entered');div.append(d);for(const photo of evidence[i].photos){const img=document.createElement('img');img.className='report-photo';img.src=photo.url;img.alt=photo.name;div.append(img)}}target.append(div)}}if(excluded.length){const para=document.createElement('p');para.className='report-excluded';para.textContent='Not applicable — '+excluded.join(', ')+' inspection sections were not selected for this equipment and are excluded from the detailed checklist.';target.append(para)}const note=document.createElement('p');note.textContent='Inspection notes: '+($('notes').value||'—');target.append(note)}
+function csv(){const rows=[['Field','Value'],['Installation',$('installation').value],['Area',$('area').value],...defs.flatMap(([id,label])=>id==='gasgroup'?[['Equipment Protection Level (EPL)',$('equipmentEpl').value],[label,$(id).value]]:[[label,$(id).value]]),['Inspection date',$('inspectionDate').value],['Inspection grade',$('grade').value],['Methods',selectedMethods().join('; ')],['Inspector',$('signName').value],['Company',$('company').value],['Overall result',$('overall').value],['Signed',signed?.at||'No'],['Equipment data verification',$('confirmVerified').checked?'Confirmed by signing inspector':'Not confirmed'],['Inspection notes',$('notes').value],[],['Question','Method','Grade minimum (provisional)','Result','Defect','Photo filenames'],...questions.map((q,i)=>[q.number+'. '+q.text,q.method,q.minGrade,answer(i),evidence[i].description,evidence[i].photos.map(p=>p.name).join('; ')])];const esc=v=>'"'+String(v??'').replaceAll('"','""')+'"';const blob=new Blob(['\ufeff'+rows.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ExTract_v0.7_Inspection.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+const storageKey='extract_v07_general_d_e_i_n_p_t';const ids=['installation','area','equipmentEpl','inspectionDate','confirmVerified','notes','endpoint','grade','company','overall','signName',...defs.map(d=>d[0])];
+function save(){if(signed)return;try{localStorage.setItem(storageKey,JSON.stringify(captureInspection()))}catch{}}
+function captureInspection(){const data={};for(const id of ids)data[id]=id==='confirmVerified'?$(id).checked:$(id).value;data.methods=selectedMethods();data.answers=questions.map((_,i)=>document.querySelector('input[name="q'+i+'"]:checked')?.value||'');data.defects=evidence.map(e=>e.description);return data}
+function restore(){try{const data=JSON.parse(localStorage.getItem(storageKey)||'null');if(!data)return;for(const id of ids){if(id==='confirmVerified'){$(id).checked=data[id]===true;}else if(typeof data[id]==='string')$(id).value=data[id];}for(const id of ['inspectionEnvironment','accessMethod']){
+ const selected=(data[id]||'').split(',').map(x=>x.trim());
+ for(const check of document.querySelectorAll('input[data-multi-field="'+id+'"]'))check.checked=selected.includes(check.value);
+}
+if(data.zone){const selected=Array.from(document.querySelectorAll('input[name="hazardZone"]')).find(x=>('Zone '+x.value)===data.zone);if(selected)selected.checked=true;}if(Array.isArray(data.methods))for(const t of techniques)document.querySelector('input[data-method="'+t+'"]').checked=data.methods.includes(t);(data.answers||[]).forEach((value,i)=>{const radio=Array.from(document.querySelectorAll('input[name="q'+i+'"]')).find(x=>x.value===value);if(radio){radio.checked=true;evidence[i].failbox.hidden=value!=='Fail'}});(data.defects||[]).forEach((value,i)=>{if(evidence[i]){evidence[i].description=value;evidence[i].textarea.value=value}})}catch{}}
+
+const archiveKey='extract_v08_signed_archive';
+let viewingArchive=false;
+function readArchive(){try{const value=JSON.parse(localStorage.getItem(archiveKey)||'[]');return Array.isArray(value)?value:[]}catch{return []}}
+function lockForm(){
+ for(const el of document.querySelectorAll('#step1 input,#step1 select,#step1 button,#step2 input,#step2 select,#step2 textarea,#step3 input,#step3 select,#step3 textarea,#step3 button')){
+  if(el.id==='newInspection')continue;
+  el.disabled=!!signed;
+ }
+ $('signature').style.pointerEvents=signed?'none':'auto';
+ $('sign').disabled=!!signed;
+ $('clearPhotos').disabled=!!signed;
+}
+function renderArchive(){
+ const root=$('savedList');root.replaceChildren();
+ const records=readArchive().slice().reverse();
+ $('historyCount').textContent=records.length;
+ const search=($('historySearch').value||'').trim().toLowerCase();
+ const matches=records.filter(rec=>[rec.data.tag,rec.data.inspectionDate,rec.data.overall,rec.signed.name,rec.signed.at].join(' ').toLowerCase().includes(search));
+ if(!matches.length){root.textContent=records.length?'No inspections match your search.':'No signed inspections saved on this device yet.';return}
+ for(const rec of matches){
+  const line=document.createElement('div');line.className='historyItem';
+  const title=document.createElement('strong');title.textContent=rec.data.tag||'No asset tag';
+  const details=document.createElement('div');details.textContent=(rec.data.inspectionDate||'No inspection date')+' — '+(rec.data.overall||'No result');
+  const signedAt=document.createElement('small');signedAt.textContent='Signed by '+rec.signed.name+' — '+rec.signed.at;
+  const open=document.createElement('button');open.type='button';open.textContent='Open signed inspection';
+  open.addEventListener('click',()=>{
+   if(!signed&&!confirm('Open a saved inspection? Any unsaved current draft will be replaced.'))return;
+   localStorage.setItem(storageKey,JSON.stringify(rec.data));
+   localStorage.setItem('extract_v08_open_signed',rec.id);
+   location.reload();
+  });
+  line.append(title,details,signedAt,open);root.append(line);
+ }
+}
+$('showHistory').onclick=()=>{$('historyScreen').hidden=false;document.body.classList.add('historyOpen');renderArchive();$('historySearch').focus()};
+$('closeHistory').onclick=()=>{$('historyScreen').hidden=true;document.body.classList.remove('historyOpen')};
+$('historySearch').addEventListener('input',renderArchive);
+function openArchivedInspection(){
+ const id=localStorage.getItem('extract_v08_open_signed');if(!id)return;
+ localStorage.removeItem('extract_v08_open_signed');
+ const rec=readArchive().find(r=>r.id===id);if(!rec)return;
+ signed=rec.signed;signatureData=rec.signatureData||'';
+ $('signatureStatus').textContent='Locked: signed by '+signed.name+' at '+signed.at;
+ lockForm();report();
+}
+function pos(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{if(signed)invalidate();drawing=true;hasInk=true;canvas.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+$('clearSignature').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hasInk=false;invalidate()};
+$('sign').onclick=()=>{if(!hasInk)return alert('Draw your signature first.');if(!$('confirmVerified').checked)return alert('Confirm that you have verified the equipment details against the nameplate and approved documentation before signing.');if(!$('signName').value.trim())return alert('Enter signing inspector name.');if(!$('overall').value)return alert('Select the overall inspection result.');if(!selectedMethods().length)return alert('Select at least one protection method.');const missing=questions.filter(applicable).filter(q=>answer(questions.indexOf(q))==='Not answered');if(missing.length)return alert('Complete all '+missing.length+' remaining applicable questions before signing.');const failures=questions.filter((q,i)=>applicable(q)&&answer(i)==='Fail'&&!evidence[i].description.trim());if(failures.length)return alert('Add defect descriptions to all failed questions.');signed={name:$('signName').value.trim(),at:new Date().toLocaleString()};signatureData=canvas.toDataURL('image/png');
+const rec={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),data:captureInspection(),signed,signatureData};
+try{const records=readArchive();records.push(rec);localStorage.setItem(archiveKey,JSON.stringify(records));localStorage.removeItem(storageKey)}catch(e){signed=null;signatureData='';alert('Unable to save signed inspection. Browser storage may be full. Export a PDF and try again.');return}
+$('signatureStatus').textContent='Locked: signed by '+signed.name+' at '+signed.at;lockForm();renderArchive();report()};
+$('grade').addEventListener('change',()=>{invalidate();renderChecklist()});
+const now=new Date();$('inspectionDate').value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);restore();for(const id of ids.filter(x=>x!=='grade'))$(id).addEventListener('input',invalidate);
+$('newInspection').onclick=()=>{if(!signed&&!confirm('Current inspection is not signed and archived. Starting a new inspection will discard this draft. Continue?'))return;if(signed&&!confirm('Start a blank inspection? The signed inspection remains in Saved inspections on this device.'))return;localStorage.removeItem('extract_v08_open_signed');localStorage.removeItem(storageKey);location.reload()};
+$('update').onclick=report;$('print').onclick=()=>{report();window.print()};$('csv').onclick=csv;renderChecklist();renderArchive();openArchivedInspection();
+</script></body></html>
